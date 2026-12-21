@@ -1,0 +1,7 @@
+node_modules/
+qa/
+frames/
+camera.y4m
+.venv/
+__pycache__/
+.DS_Store

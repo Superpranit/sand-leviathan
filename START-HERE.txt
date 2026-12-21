@@ -1,0 +1,24 @@
+VARDAAN    /    THE DESERT CALLS
+An eclipse, three heartbeats and a message in the sand
+
+WATCH NOW
+Extract the whole folder. Open OPEN.html in Chrome or Safari on a laptop.
+Turn on sound. Click the eclipse or choose Awaken the worm. When prompted,
+hold the eclipse for three beats, about 2.7 seconds. Keep watching until the
+desert returns. You can also hold Space when the prompt appears.
+
+To watch the 39-second recording with no interaction, open site/film.mp4.
+
+USE THE POSTER
+The QR points to https://superpranit.github.io/sand-leviathan/?ar
+This ZIP is a standalone delivery. It has not been published there.
+Host the contents of site/ at that address before printing. If you use
+a different address, follow README.md to regenerate the QR and tracker.
+
+Display print/Vardaan-30x40cm.pdf on a second screen or print at actual size.
+Scan the code with the phone camera, open the link and allow camera access.
+Point at the entire print. Tap Sound if your phone blocks automatic audio.
+Press and hold, then move the phone slightly to see the creature in depth.
+
+OPEN.html works without a camera. The hosted version adds poster tracking.
+The editable files, tests and instructions are in site/, tools/ and README.md.

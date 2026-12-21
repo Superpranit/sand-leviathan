@@ -1,0 +1,15 @@
+{
+  "name":"vardaan-the-desert-calls",
+  "private":true,
+  "version":"2.0.0",
+  "description":"An interactive desert eclipse and a personalised sandworm encounter for a printed AR poster",
+  "scripts":{
+    "test":"node tools/check.cjs",
+    "check:ar":"python3 tools/make_fake_camera.py && node tools/check.cjs --ar",
+    "poster":"node tools/print.cjs",
+    "target":"python3 tools/print_pdf.py && node tools/compile-target.cjs",
+    "offline":"node tools/offline.cjs",
+    "record":"node tools/record.cjs && ffmpeg -loglevel error -y -framerate 20 -i frames/%04d.jpg -i site/score.mp3 -pix_fmt yuv420p -c:v libx264 -preset fast -crf 19 -c:a aac -b:a 160k -movflags +faststart -shortest site/film.mp4"
+  },
+  "devDependencies":{"esbuild":"0.28.2","sharp":"0.34.5","playwright":"1.66.1","qrcode":"1.5.4"}
+}

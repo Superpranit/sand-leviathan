@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#120604"><title>Vardaan · The Desert Calls</title><link rel="icon" href="data:,">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/","mindar-image-three":"./vendor/mindar-image-three.prod.js"}}</script>
+<style>
+@font-face{font-family:M;src:url(vendor/manrope.woff2)}@font-face{font-family:S;src:url(vendor/marcellus.woff2)}
+*{box-sizing:border-box}body{background:#0d0503;color:#ffe6ba;margin:0;font:500 16px M,sans-serif;overflow:hidden;user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a{color:inherit;cursor:pointer;border:0;background:none;font:inherit;text-decoration:none;padding:0}button:hover,a:hover{color:white}button:focus-visible{outline:2px solid #fff4c8;outline-offset:6px}
+[hidden]{display:none!important}
+#stage,#plate,#film,#silt,#dark,#start,#finish,#scan,#flash,#error{position:fixed;inset:0;overflow:hidden}
+#plate{background:url(eclipse.jpg) center top / 100% 100% no-repeat;position:absolute;inset:auto;top:0;left:50%;transform:translateX(-50%)}
+#stage{isolation:isolate}#stage canvas,#stage video{position:absolute;inset:0}#silt,#film{width:100%;height:100%;object-fit:contain;pointer-events:none}
+#dark{background:#070301;pointer-events:none;opacity:0}#flash{background:#ffdc92;opacity:0;pointer-events:none;mix-blend-mode:screen}
+header{position:fixed;top:max(22px,env(safe-area-inset-top));left:4vw;right:4vw;display:flex;justify-content:space-between;align-items:center;z-index:10}
+.micro,header button,.pill{font:500 12px M,sans-serif;letter-spacing:.23em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:10px;text-shadow:0 2px 6px #000}
+header button{height:40px;display:flex;align-items:center;gap:9px;text-shadow:1px 1px 4px #120604}
+#waves{height:18px;display:flex;gap:3px;align-items:center}#waves i{display:block;background:currentColor;width:1.5px;height:4px}
+#sound[aria-pressed=true] i{animation:vibe .75s ease-in-out infinite alternate}#sound i:nth-child(2n){animation-delay:-.5s}#sound i:nth-child(3n){animation-delay:-.25s}
+@keyframes vibe{to{height:17px}}
+#start,#finish,#scan,#error{display:flex;align-items:center;flex-direction:column;justify-content:center;text-align:center}
+#start{background:linear-gradient(#0d03032e,transparent 20%,transparent 56%,#0c0401a8 79%,#090301f5)}
+#summon{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:100%;transition:filter .4s}
+#summon:before,#summon:after{content:'';position:absolute;inset:-7%;border:1px solid #ffce7670;border-radius:100%}
+#summon:after{inset:-12%;border:1px dashed #ffd28c60;animation:spin 95s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#summon:hover{filter:drop-shadow(0 0 14px #ffb950)}
+#summon svg{width:44%;overflow:visible;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{filter:drop-shadow(0 0 10px #ff962c);transform:scale(1.07)}}
+#hero{position:absolute;top:68%;width:100%;display:grid;justify-items:center;gap:clamp(11px,1.85vh,26px)}
+.logo{width:min(59vw,75vh,890px);display:block}
+#hero .micro{letter-spacing:.55em;color:#e9c396}
+#choices{display:flex;align-items:center;gap:26px;margin-top:1.2vh;justify-content:center}
+.pill{display:inline-flex;justify-content:center;align-items:center;gap:12px;height:49px;border:1px solid #ffdb9f80;border-radius:40px;padding:0 25px;background:#1a0b0670}
+.pill:hover{background:#ffd28a24;border-color:#ffdfa5}
+#choices .plain{font-size:14px;display:inline-flex;gap:10px;align-items:center}
+#finish{gap:3vh;background:radial-gradient(ellipse at center,#5c23022b,transparent 65%)}
+#endLogo{width:min(76vw,100vh,1020px)}
+#quote{font:400 clamp(22px,3.5vw,52px)/1.42 S,serif;margin:1.5vh 0;letter-spacing:.02em}
+#quote em{font-style:normal;color:#d69b65;font-size:.8em}
+#endButtons{display:flex;gap:22px;align-items:center}
+#scan,#error{background:#0c050398;gap:24px;padding:8vw}
+#scan div{width:min(62vw,45vh);aspect-ratio:3/4;outline:1px solid #ffda9260;box-shadow:0 0 0 2000px #0005;position:relative}
+#scan div:after{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:#ffdfa9;box-shadow:0 0 14px 3px #ff9b44;animation:sweep 3s ease-in-out infinite alternate}
+@keyframes sweep{to{top:100%}}
+#scan{background:none}#scan p,#scan button{z-index:1;text-shadow:0 2px 4px #000}#error p{max-width:430px;line-height:1.65}
+#status{position:fixed;bottom:7vh;left:50%;transform:translateX(-50%);text-align:center;font:400 clamp(20px,2.2vw,40px) S,serif;text-shadow:0 2px 10px black;width:92%;color:#fff0cf;pointer-events:none}
+#escape{position:fixed;bottom:max(15px,env(safe-area-inset-bottom));right:4vw;font-size:13px;opacity:.8;padding:10px}
+.playing .brand{visibility:hidden}.playing header{opacity:.55}.playing header:hover{opacity:1}
+@media(max-aspect-ratio:4/5){#hero{top:65%;gap:2vh}.logo{width:84vw}#hero .micro{font-size:10px;letter-spacing:.38em}#choices{flex-direction:column;gap:18px}.brand,header button{font-size:10px}#summon:after{display:none}}
+@media(max-height:510px){.logo{width:48vh}#hero .micro{display:none}#choices{gap:20px}.pill{height:38px;font-size:11px}header{top:7px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+#finish{background:none;pointer-events:none}
+#finish>*{position:absolute}
+#caption{top:64%;width:95%;letter-spacing:.48em;font-size:clamp(10px,1.3vw,16px)}
+#endLogo{top:72%;width:min(76vw,76vh,800px)}
+#quote{top:51%;width:100%;font-size:clamp(25px,3.1vw,50px);line-height:1.6}
+#endButtons{bottom:6%;pointer-events:auto}
+#endButtons[hidden]{pointer-events:none}
+#hold{position:fixed;inset:0;width:100%;height:100%;touch-action:none;z-index:3;-webkit-touch-callout:none}
+#escape{z-index:6}
+#status{pointer-events:none;z-index:4}
+#badge{background:#180a02cc;color:#ffe7ba;font-size:13px;border:1px solid #fff4;border-radius:30px;display:inline-block;padding:10px 20px;letter-spacing:.11em;text-transform:uppercase}
+
+
+#plate{mask-image:linear-gradient(black 0%,black 85%,transparent 100%)}
+@media(max-width:650px){#caption{font-size:10px;letter-spacing:.28em}#endLogo{top:71%}#endButtons{bottom:10%}}
+@media(max-height:470px){#endButtons{bottom:3%}#endLogo{width:43vh;top:71%}#caption{top:61%}}
+</style></head><body>
+<div id="plate"></div><div id="stage"></div><video hidden id="film" playsinline  preload="none"></video><div id="dark"></div>
+<canvas id="silt"></canvas><div id="flash"></div>
+<header><div class="brand micro"><svg width="32" viewBox="0 0 36 36" fill="none" stroke="currentColor"><circle cx="18" cy="18" r="12"/><path d="M0 18h36M18 0v36M18 6l7 12-7 12-7-12z"/></svg>Dune &nbsp; / &nbsp; Echoes</div><button id="sound" aria-pressed="false" aria-label="Toggle sound"><span id="waves"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span id="soundText">Sound</span></button></header>
+<section id="start">
+<button id="summon" aria-label="Awaken the eclipse"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width=".65"><circle cx="50" cy="50" r="37"/><circle cx="50" cy="50" r="31" stroke-dasharray="1 4"/><path d="M50 0v21M50 79v21M0 50h19M81 50h19M50 18l18 32-18 32-18-32z"/><path d="M50 37l7 13-7 13-7-13z" fill="currentColor"/></svg></button>
+<div id="hero"><span class="micro">The desert calls</span><img alt="Vardaan" class="logo" src="name.svg">
+<div id="choices"><button id="play" class="pill"><svg width="12" viewBox="0 0 12 14"><path d="M1 1v12l10-6z" fill="currentColor"/></svg>Awaken the worm</button>
+<button class="plain" id="camera"><svg width="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8V2h6m8 0h6v6M2 16v6h6m8 0h6v-6M1 12h22"/><circle cx="12" cy="12" r="6"/></svg>Scan poster in AR</button></div></div></section>
+<section hidden id="scan"><div></div><p id="guide">Point at the full poster</p><button id="direct" class="pill">Play without camera</button></section>
+<section hidden id="finish"><span class="micro" id="caption">The desert has chosen you</span><img id="endLogo" src="name.svg" alt="Vardaan"><p id="quote">Karm karo, Vardaan.<br><em>Fal ki chinta mat karo.</em></p><div id="endButtons"><button class="pill" id="replay">Replay</button><button id="home">Return</button></div></section>
+<button id="hold" aria-label="Press and hold to summon the worm" hidden></button><div id="status" aria-live="polite"></div><button hidden id="escape">Skip</button>
+<section hidden id="error"><p></p><button class="pill" id="fallback">Watch the encounter</button><button id="back">Return</button></section>
+<script type="module" src="main.js"></script></body></html>
